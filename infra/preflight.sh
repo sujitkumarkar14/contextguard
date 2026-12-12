@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ARTIFACT_DIR="${ROOT}/artifacts/loop01"
+ARTIFACT_DIR="${ROOT}/artifacts/local/preflight"
 mkdir -p "${ARTIFACT_DIR}"
 REPORT="${ARTIFACT_DIR}/preflight-report.txt"
 JSON_REPORT="${ARTIFACT_DIR}/preflight-report.json"
@@ -223,7 +223,7 @@ cat >"${JSON_REPORT}" <<EOF
   "approved_project_set": $([ -n "${APPROVED_PROJECT}" ] && echo true || echo false),
   "default_project": "${DEFAULT_PROJECT}",
   "active_account": "${ACTIVE_ACCOUNT}",
-  "report_text": "artifacts/loop01/preflight-report.txt"
+  "report_text": "artifacts/local/preflight/preflight-report.txt"
 }
 EOF
 

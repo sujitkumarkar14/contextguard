@@ -4,7 +4,7 @@
 
 **Label:** development / regression benchmark (22 goldens used during engine development; not an unseen holdout set).  
 **Archive:** `artifacts/evaluation/v1-archive/` (SHA-256 checksums verified PASS).  
-**Freeze / run commits:** freeze `d1c7c15`; reported `f418ab0`.
+**Freeze / run commits (historical development provenance; not necessarily reachable from this public repository):** freeze `d1c7c15`; reported `f418ab0`.
 
 ### Measured answerable accuracy (17 answerable cases)
 

@@ -21,13 +21,21 @@ def cmd_doctor(_: argparse.Namespace) -> int:
     print(f"  context_mode={settings.context_mode}")
     print(f"  gemini_model={settings.gemini_model} @ {settings.gemini_location}")
     print(f"  fitops_dataset={settings.fitops_dataset}")
+    print(f"  fitops_raw_dataset={settings.fitops_raw_dataset}")
     print(f"  max_bytes_billed={settings.maximum_bytes_billed}")
+    print(f"  query_result_timeout_s={settings.query_timeout_seconds}")
+    print(f"  gemini_http_timeout_s={settings.gemini_timeout_seconds}")
     try:
         bundle = load_contracts(settings.contracts_dir)
         print(f"  contracts_loaded={len(bundle.contracts)}")
     except Exception as exc:  # noqa: BLE001
         print(f"  contracts_error={exc}")
         return 1
+    if settings.context_mode == "fixture":
+        print(
+            "  NOTE: fixture mode grounds ask() from local markdown only; "
+            "metric ask still calls Gemini and BigQuery. Use audit-sql for offline validation."
+        )
     if settings.context_mode == "live" and not settings.project_id:
         print("  FAIL: PROJECT_ID required for live mode")
         return 1
@@ -61,7 +69,12 @@ def cmd_audit_sql(args: argparse.Namespace) -> int:
     sql = Path(args.file).read_text(encoding="utf-8")
     bundle = load_contracts(contracts_dir)
     contract = get_contract(bundle, args.metric, policy_version=args.policy_version)
-    result = validate_sql(sql, contract, allowed_datasets={dataset})
+    result = validate_sql(
+        sql,
+        contract,
+        allowed_datasets={dataset},
+        allowed_project=settings.project_id,
+    )
     answer = GuardedAnswer(
         metric_id=args.metric,
         policy_version=contract.policy_version,
@@ -105,8 +118,9 @@ def cmd_benchmark(_: argparse.Namespace) -> int:
             {
                 "status": "not_run",
                 "message": (
-                    "Use eval/benchmark_runner.py --execute --approve-token LOOP07-APPROVED "
-                    "only after explicit budget approval. CLI stub does not run cloud eval."
+                    "Use eval/benchmark_runner.py --execute --approve-token "
+                    "<BUDGET_APPROVED_TOKEN> only after explicit budget approval. "
+                    "CLI stub does not run cloud eval."
                 ),
             },
             indent=2,

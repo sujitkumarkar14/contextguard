@@ -7,6 +7,28 @@ from contextguard.models import CallerScope, ResolvedIntent, ValidationCheck
 
 def check_access(scope: CallerScope, intent: ResolvedIntent) -> list[ValidationCheck]:
     checks: list[ValidationCheck] = []
+    # Tenant-restricted execution (row filter rewriting) is not implemented.
+    # Fail closed rather than running unrestricted SQL under a restricted scope.
+    if scope.allowed_tenant_ids is not None:
+        checks.append(
+            ValidationCheck(
+                name="tenant_scope",
+                passed=False,
+                detail=(
+                    "tenant-restricted requests are fail-closed: "
+                    "ContextGuard does not rewrite or enforce per-tenant row filters"
+                ),
+            )
+        )
+    else:
+        checks.append(
+            ValidationCheck(
+                name="tenant_scope",
+                passed=True,
+                detail="unrestricted tenant scope (application-level; not DB-enforced)",
+            )
+        )
+
     if "production" not in scope.allowed_account_types:
         checks.append(
             ValidationCheck(

@@ -53,6 +53,8 @@ def test_persistent_engineering_docs_exist() -> None:
         "docs/ARCHITECTURE.md",
         "docs/SECURITY_MODEL.md",
         "docs/EVALUATION.md",
+        "docs/LIVE_SETUP.md",
+        "examples/nonfitops/order_count_valid.sql",
         "infra/preflight.sh",
         ".env.example",
         "LICENSE",

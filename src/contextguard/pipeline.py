@@ -358,6 +358,7 @@ class ContextGuardPipeline:
             proposal.proposed_sql,
             contract,
             allowed_datasets={self.settings.fitops_dataset},
+            allowed_project=self.settings.project_id,
         )
         answer.validation_checks.append(
             ValidationCheck(
@@ -397,6 +398,7 @@ class ContextGuardPipeline:
                     repaired.proposed_sql,
                     contract,
                     allowed_datasets={self.settings.fitops_dataset},
+                    allowed_project=self.settings.project_id,
                 )
                 answer.validation_checks.append(
                     ValidationCheck(
@@ -455,6 +457,7 @@ class ContextGuardPipeline:
                         repaired.proposed_sql,
                         contract,
                         allowed_datasets={self.settings.fitops_dataset},
+                        allowed_project=self.settings.project_id,
                     )
                     answer.validation_checks.append(
                         ValidationCheck(
@@ -547,7 +550,12 @@ class ContextGuardPipeline:
                 end=intent.window_end,
             )
             # Still require context was present (caller already checked)
-            v = validate_sql(sql, contract, allowed_datasets={self.settings.fitops_dataset})
+            v = validate_sql(
+                sql,
+                contract,
+                allowed_datasets={self.settings.fitops_dataset},
+                allowed_project=self.settings.project_id,
+            )
             answer.validation_checks.append(
                 ValidationCheck(
                     name="canonical_sql_validation",
@@ -586,7 +594,12 @@ class ContextGuardPipeline:
         self, sql: str, metric_id: str, policy_version: str | None = None
     ) -> GuardedAnswer:
         contract = get_contract(self.bundle, metric_id, policy_version=policy_version)
-        result = validate_sql(sql, contract, allowed_datasets={self.settings.fitops_dataset})
+        result = validate_sql(
+            sql,
+            contract,
+            allowed_datasets={self.settings.fitops_dataset},
+            allowed_project=self.settings.project_id,
+        )
         return GuardedAnswer(
             metric_id=metric_id,
             policy_version=contract.policy_version,

@@ -130,7 +130,8 @@ def test_reject_unauthorized_tenant_literal(revenue) -> None:
         allowed_tenant_ids=["tenant_ok"],
     )
     assert result.ok is False
-    assert any("unauthorized tenant" in r for r in result.reasons)
+    # Tenant-restricted scopes fail closed (no silent unrestricted execution).
+    assert any("tenant-restricted" in r or "unauthorized tenant" in r for r in result.reasons)
 
 
 def test_legitimate_revenue_passes(revenue) -> None:

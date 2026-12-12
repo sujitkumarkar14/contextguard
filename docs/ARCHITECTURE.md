@@ -25,3 +25,4 @@ flowchart LR
 - **Runtime readable:** `fitops_secure.{tenants,onboarding_events,transactions,app_releases}`
 - **Identity:** impersonated runtime SA only (no keys; **no administrative ADC runtime fallback**)
 - **Agent Skill:** portable offline audit/contracts; FitOps-oriented guarded `ask` (see `skills/contextguard/SKILL.md`)
+- **Live setup:** dedicated test project provisioning in `docs/LIVE_SETUP.md`

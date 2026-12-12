@@ -1,6 +1,6 @@
 {
   "benchmark_version": "v2",
-  "status": "b3_approved_ready_to_execute",
+  "status": "ready_for_approved_live_execution",
   "label": "controlled_regression_plus_holdout",
   "notes": [
     "Does not overwrite Benchmark v1 artifacts under artifacts/evaluation/v1-archive/.",

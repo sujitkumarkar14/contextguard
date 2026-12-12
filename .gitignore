@@ -9,7 +9,7 @@ credentials*.json
 service-account*.json
 application_default_credentials.json
 
-# Python
+# Python / build
 .venv/
 venv/
 __pycache__/
@@ -27,76 +27,65 @@ htmlcov/
 .tox/
 .nox/
 
-# Node / kcmd local workspaces (environment-specific; keep templates in knowledge/)
+# Node / kcmd local workspaces
 node_modules/
 .dataplex/
-local/
 **/catalog.local.yaml
 **/*manifest.local.yaml
+*.local.yaml
+*.local.yml
 
-# IDE / OS
+# IDE / OS / agent local state
 .DS_Store
 **/.DS_Store
 .idea/
 .vscode/
 *.swp
 *~
+.cursor/
+.agents/
+.claude/
+.codex/
 
-# Generated / local-only cloud state
-artifacts/private/
-artifacts/**/*.token
-artifacts/**/*-raw-auth*
-artifacts/evaluation/v2/as-run-original/
-artifacts/evaluation/v2/smoke/
-artifacts/evaluation/v2/runner.pid
-artifacts/evaluation/v2/runner.log
-artifacts/loop*/
-artifacts/cloud/
-artifacts/fitops-context/
-artifacts/loop06-hardening/
-artifacts/upstream-lab/
-*.log
-runner.pid
-
-# Upstream lab local config (never commit project-specific manifests)
-local/
-*.local.yaml
-*.local.yml
-
-# Synthetic data dumps (regenerate via scripts; golden JSONL is tracked)
+# Generated synthetic dumps (meta kept)
 data/generated/*.csv
 data/generated/*.json
 !data/generated/generation_meta.json
 *.parquet
 *.csv.gz
 
-# IDE / agent local state
-.cursor/
-.DS_Store
+# Local / ephemeral artifacts (sanitized evaluation evidence stays tracked)
+artifacts/local/
+artifacts/private/
+artifacts/internal/
+artifacts/raw/
+artifacts/scratch/
+artifacts/cloud/
+artifacts/fitops-context/
+artifacts/upstream-lab/
+artifacts/skill-evaluation/
+artifacts/loop*/
+artifacts/evaluation/v2/as-run-original/
+artifacts/evaluation/v2/smoke/
+artifacts/evaluation/v2/runner.pid
+artifacts/evaluation/v2/runner.log
+artifacts/**/*.token
+artifacts/**/*-raw-auth*
+*.log
+runner.pid
 
-# Build outputs
-dist/
-build/
-
-
-# ==========================================
-# Private engineering and development records
-# ==========================================
-
+# Private engineering trees and drafts (keep policies in private env)
 /private/
 /.internal/
-/local/
 /notes/
 /scratch/
 /.audit/
 /.release/
 /.release-work/
-
 /docs/internal/
 /docs/private/
 /docs/drafts/
 /docs/audits/
-
 /docs/IMPLEMENTATION_PLAN.md
 /docs/EXECUTION_LEDGER.md
 /docs/MUTATION_APPROVAL.md
@@ -107,33 +96,11 @@ build/
 /docs/SUBMISSION.md
 /docs/DEMO_CHECKLIST.md
 /docs/BLOG_DRAFT.md
-
-# Internal release / allowlist process metadata (keep outside published tree)
 /RELEASE_ALLOWLIST.json
 /AGENTS.md
-
-# Local agent development configuration
-/.cursor/
-/.agents/
-/.claude/
-/.codex/
-
-# Private development artifacts
-/artifacts/private/
-/artifacts/internal/
-/artifacts/raw/
-/artifacts/scratch/
-/artifacts/loop[0-9]*/
-/artifacts/skill-evaluation/
-/artifacts/final-status.json
-/artifacts/final-report.md
-
-# Local transcripts and temporary evidence
 /transcripts/
 /prompts/internal/
 /logs/
-
-# Temporary audit and release outputs
 *.audit.local.json
 *.private.json
 *.private.md

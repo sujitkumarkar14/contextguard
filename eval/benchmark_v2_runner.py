@@ -40,7 +40,7 @@ from contextguard.query_executor import QueryExecutor
 OUT_V2 = ROOT / "artifacts" / "evaluation" / "v2"
 GOLDEN = ROOT / "eval" / "golden_cases.jsonl"
 HOLDOUT = ROOT / "eval" / "holdout_cases.jsonl"
-APPROVE = "B3-APPROVED"
+APPROVE = "BUDGET_APPROVED"
 
 
 def _digest(text: str) -> str:

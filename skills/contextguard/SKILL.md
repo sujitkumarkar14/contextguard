@@ -14,7 +14,7 @@ compatibility: >-
   gcloud ADC able to impersonate CONTEXTGUARD_RUNTIME_SA, and optional
   gcp-knowledge-grounding for scan/LookupContext/OKF.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   package: contextguard
   upstream: gcp-knowledge-grounding
 ---

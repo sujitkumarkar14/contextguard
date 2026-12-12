@@ -38,7 +38,7 @@ def test_frontmatter_name_and_description(frontmatter: dict) -> None:
     assert isinstance(compat, str) and 1 <= len(compat) <= 500
     assert "Python 3.12" in compat
     meta = frontmatter.get("metadata") or {}
-    assert meta.get("version") == "0.1.0"
+    assert meta.get("version") == "0.1.1"
     assert meta.get("package") == "contextguard"
 
 

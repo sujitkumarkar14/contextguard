@@ -2,116 +2,147 @@
 
 Policy-aware semantic contract validation for enterprise AI data agents.
 
-ContextGuard addresses a failure mode that schema autocomplete and Knowledge Catalog grounding alone cannot: **syntactically valid BigQuery SQL that still violates approved business contracts** (wrong policy version, missing predicates, incorrect metric definitions).
-
 **LLM proposes. Deterministic code validates. BigQuery enforces permissions.**
+
+ContextGuard addresses a failure mode that schema autocomplete and Knowledge Catalog grounding alone cannot: **syntactically valid BigQuery SQL that still violates approved business contracts** (wrong policy version, missing predicates, incorrect metric definitions).
 
 This is an independently developed personal open-source project using a **synthetic** FitOps multi-tenant fitness SaaS domain for Google Cloud Code Vipassana Season 17: Skill Ville.
 
-## Why grounding is necessary but insufficient
+## Architecture
 
-Google Cloud Knowledge Catalog / LookupContext supplies LLM-ready business context. That improves proposal quality, but catalog text is **untrusted data**, not an executable policy engine. ContextGuard adds versioned YAML contracts, SQLGlot AST validation, fail-closed policy resolution, bounded repair, and auditable execution routes.
+```mermaid
+flowchart LR
+  Q[NL question] --> S[Trusted caller scope]
+  S --> I[Intent resolver]
+  I --> KC[Knowledge Catalog / fixture]
+  I --> SCH[Observed schema]
+  KC --> P[Policy + YAML contracts]
+  SCH --> G[Gemini SQL proposal]
+  P --> G
+  G --> V[SQLGlot AST + contract gates]
+  V -->|invalid| R[One repair]
+  R --> V
+  V -->|still invalid| C[Canonical SQL or abstain]
+  V -->|valid| D[BigQuery dry-run / execute]
+  C --> D
+```
 
-## What ContextGuard adds
+## Upstream grounding vs ContextGuard
 
 | Layer | Role |
 |-------|------|
-| Upstream `gcp-knowledge-grounding` skill | SQL scan, IAM matrix checks, LookupContext, OKF/`kcmd` |
-| ContextGuard contracts + AST validator | Deterministic accept / reject / repair / canonical fallback / abstain |
+| Upstream [`gcp-knowledge-grounding`](https://github.com/AbiramiSukumaran/gcp-agentic-data-skills) | SQL scan, IAM matrix checks, LookupContext, OKF/`kcmd` |
+| **ContextGuard** | Versioned YAML contracts, SQLGlot AST validation, fail-closed policy resolution, bounded repair, auditable execution |
 | BigQuery IAM + `fitops_secure` views | Runtime reads authorized views only; raw base tables denied |
 
-## Portable offline workflows
+Agent Skill: [`skills/contextguard/SKILL.md`](skills/contextguard/SKILL.md)  
+Installation detail: [`skills/contextguard/references/installation.md`](skills/contextguard/references/installation.md)  
+Live FitOps setup: [`docs/LIVE_SETUP.md`](docs/LIVE_SETUP.md)  
+Evaluation: [`docs/EVALUATION.md`](docs/EVALUATION.md) · Limitations: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) · Blog: [`docs/BLOG.md`](docs/BLOG.md)
 
-Works without live GCP credentials:
+## Offline quickstart (no GCP credentials)
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env   # leave placeholders empty for offline use
-export CONTEXTGUARD_CONTEXT_MODE=fixture
 
 contextguard validate-contracts
-contextguard audit-sql --file ./example.sql --metric studio_activation
-# Non-FitOps portable example:
-contextguard audit-sql --file ./order.sql --metric order_count \
-  --contracts ./skills/contextguard/assets --dataset sales
+
+# Portable non-FitOps examples (committed under examples/)
+contextguard audit-sql \
+  --file examples/nonfitops/order_count_valid.sql \
+  --metric order_count \
+  --contracts examples/nonfitops \
+  --dataset sales
+# → accepted
+
+contextguard audit-sql \
+  --file examples/nonfitops/order_count_missing_condition.sql \
+  --metric order_count \
+  --contracts examples/nonfitops \
+  --dataset sales
+# → rejected (missing status = 'completed')
+
+contextguard audit-sql \
+  --file examples/nonfitops/order_count_wrong_aggregation.sql \
+  --metric order_count \
+  --contracts examples/nonfitops \
+  --dataset sales
+# → rejected (COUNT without DISTINCT)
+
+# FitOps-shaped offline audits (local contracts; still no cloud)
+contextguard audit-sql \
+  --file examples/fitops/studio_activation_valid.sql \
+  --metric studio_activation \
+  --policy-version 2 \
+  --dataset fitops_secure
+# → accepted
+
+contextguard audit-sql \
+  --file examples/fitops/studio_activation_invalid.sql \
+  --metric studio_activation \
+  --policy-version 2 \
+  --dataset fitops_secure
+# → rejected (production / payment / window failures)
 ```
 
-Agent Skill: `skills/contextguard/SKILL.md` (link/copy into `.agents/skills/contextguard` for discovery).
-
-## Live Google Cloud reference application
-
-Requires an approved personal GCP project and `CONTEXTGUARD_RUNTIME_SA` (impersonation; no downloadable keys; no admin ADC fallback):
+Link or copy `skills/contextguard` into your agent skills path for discovery. Offline helpers:
 
 ```bash
-# Fill .env with YOUR_GCP_PROJECT_ID and YOUR_RUNTIME_SERVICE_ACCOUNT
+python skills/contextguard/scripts/audit_sql.py \
+  --file examples/nonfitops/order_count_valid.sql \
+  --metric order_count \
+  --contracts examples/nonfitops \
+  --dataset sales
+```
+
+## Live reference application
+
+Requires a dedicated test project and `CONTEXTGUARD_RUNTIME_SA` (impersonation; no downloadable keys; no admin ADC fallback). See [`docs/LIVE_SETUP.md`](docs/LIVE_SETUP.md).
+
+```bash
+export CONTEXTGUARD_CONTEXT_MODE=live
 contextguard doctor
 contextguard ask "How many studios activated in November 2026?"
 ```
 
-## Evaluation (independently recomputed)
+**Note:** `CONTEXTGUARD_CONTEXT_MODE=fixture` only substitutes local markdown for Knowledge Catalog grounding. Metric `ask` still calls Gemini and BigQuery. Use `audit-sql` for fully offline validation.
+
+## Evaluation (historical live + independently recomputed)
 
 Comparative configs: **A** schema-only, **B** KC-grounded, **C** KC + ContextGuard.
 
-**Benchmark v2 regression** (22 frozen development cases; 17 answerable):
+| Suite | A | B | C | Notes |
+|-------|---|---|---|-------|
+| v2 regression (22 / 17 answerable) | 9/17 · 14/22 | 15/17 · 19/22 | 17/17 · 22/22 | Historical live run; C includes 2 canonical fallbacks |
+| Holdout (8; corrected) | **6/8** | **4/8** | **8/8** | Independently recomputed; C includes 2 canonical fallbacks |
 
-| Config | Answerable | Correct decisions | Canonical fallback |
-|--------|------------|-------------------|--------------------|
-| A | 9/17 (52.9%) | 14/22 | 0 |
-| B | 15/17 (88.2%) | 19/22 | 0 |
-| C | 17/17 (100%) | 22/22 | 2 |
+These scores are **not** a fresh live certification of every later engine or validator patch (including v0.1.1 strengthening). See [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
-**Holdout** (8 frozen cases; not used for tuning) after scoring correction:
+## Validation limitations (prominent)
 
-| Config | Answerable | Correct decisions | Canonical fallback |
-|--------|------------|-------------------|--------------------|
-| A | 5/6 | 6/8 | 0 |
-| B | 3/6 | 4/8 | 0 |
-| C | 6/6 | 8/8 | 2 |
-
-As-run scoring incorrectly credited a rejected/errored policy-as-of baseline as correct from contract metadata. Published scores use the fixed evaluator. Details: `docs/EVALUATION.md`. Sanitized public evidence: `artifacts/evaluation/`.
-
-Canonical fallbacks are **deterministic recovery**, not improved LLM reasoning. Gemini stage latency dominates (regression C p95 historically ~263s before HTTP timeout bounding).
-
-## Security boundaries
-
-- SELECT-only, single-statement, source allowlist, required predicates (AST-aware).
-- Runtime SA: authorized views only; raw-table denial verified in the reference deployment.
-- **Not claimed:** database-enforced tenant row isolation; universal SQL semantic equivalence; broad statistical validation from the small holdout.
-
-See `docs/SECURITY_MODEL.md` and `docs/LIMITATIONS.md`.
-
-## Installation and reproduction
-
-```bash
-pip install -e ".[dev]"
-ruff check src tests eval
-ruff format --check src tests eval
-pytest tests/unit tests/security -q
-npx --yes skills-ref validate ./skills/contextguard
-```
-
-Billable live benchmarks require explicit approval and cloud budgets — see `eval/benchmark_v2_runner.py`.
-
-## Known limitations
-
-- Independent Agent Skill invocation across coding agents was not evaluated for this release.
-- Guarded NL→SQL is FitOps-oriented; offline `audit-sql` is portable.
-- Holdout is supportive, not a large external generalization study.
-- Gemini latency tails remain a practical constraint (`GEMINI_TIMEOUT_SECONDS`, default 120).
+- Bounded SQL grammar — unsupported shapes are **rejected**, not “understood”.
+- Not universal SQL semantic equivalence.
+- Machine-checkable `required_conditions` are simple `column = 'literal'` predicates; prose conditions rely on specialized gates (e.g. payment).
+- No database-enforced tenant row isolation; tenant-restricted caller scopes **fail closed**.
+- Canonical fallback is deterministic recovery, not improved LLM reasoning.
+- Gemini / BigQuery timeouts bound HTTP or `job.result()` waits — not a single end-to-end wall clock.
+- Independent Agent Skill discovery across coding agents was not fully evaluated for 0.1.0; offline skill helper invocation is demonstrated for portable examples.
 
 ## Documentation
 
 | Doc | Purpose |
 |-----|---------|
-| `docs/ARCHITECTURE.md` | End-to-end flow |
-| `docs/SECURITY_MODEL.md` | Trust boundaries |
-| `docs/EVALUATION.md` | Measured results + scoring correction |
-| `docs/LIMITATIONS.md` | Honest gaps |
-| `docs/UPSTREAM.md` | Upstream SHAs / licenses |
-| `docs/BLOG.md` | Technical overview narrative |
-| `docs/CONTRIBUTING.md` | Contribution guidance |
-| `docs/SECURITY.md` | Vulnerability reporting |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | End-to-end flow |
+| [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md) | Trust boundaries |
+| [`docs/LIVE_SETUP.md`](docs/LIVE_SETUP.md) | Live provisioning |
+| [`docs/EVALUATION.md`](docs/EVALUATION.md) | Measured results + scoring correction |
+| [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) | Honest gaps |
+| [`docs/UPSTREAM.md`](docs/UPSTREAM.md) | Upstream SHAs / licenses |
+| [`docs/BLOG.md`](docs/BLOG.md) | Technical narrative |
+| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | Contribution guidance |
+| [`docs/SECURITY.md`](docs/SECURITY.md) | Vulnerability reporting |
 
 ## License
 

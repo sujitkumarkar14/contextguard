@@ -1,14 +1,29 @@
 #!/usr/bin/env bash
-# Provision fitops_secure authorized views and narrow runtime SA data access (B2).
+# Provision fitops_secure authorized views and narrow runtime SA data access.
+# Mutates dataset ACLs and may remove IAM bindings — requires explicit acknowledgment.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck disable=SC1091
 [[ -f "$ROOT/.env" ]] && set -a && source "$ROOT/.env" && set +a
 
-PROJECT="${GOOGLE_CLOUD_PROJECT:?GOOGLE_CLOUD_PROJECT required}"
+PROJECT="${GOOGLE_CLOUD_PROJECT:-${PROJECT_ID:-}}"
+if [[ -z "${PROJECT}" ]]; then
+  echo "Set GOOGLE_CLOUD_PROJECT or PROJECT_ID to your dedicated test project." >&2
+  exit 1
+fi
+if [[ -z "${CONTEXTGUARD_ALLOW_SECURE_SETUP:-}" ]]; then
+  echo "Refusing: set CONTEXTGUARD_ALLOW_SECURE_SETUP=1 after reviewing ACL/IAM effects." >&2
+  exit 2
+fi
+if [[ "${CONTEXTGUARD_CONFIRM_PROJECT:-}" != "${PROJECT}" ]]; then
+  echo "Refusing: set CONTEXTGUARD_CONFIRM_PROJECT=${PROJECT} to acknowledge the destination project." >&2
+  exit 2
+fi
 SA="${CONTEXTGUARD_RUNTIME_SA:-contextguard-runtime@${PROJECT}.iam.gserviceaccount.com}"
-OUT="${ROOT}/artifacts/loop06-hardening"
+RAW_DATASET="${FITOPS_RAW_DATASET:-fitops}"
+SECURE_DATASET="${FITOPS_DATASET:-fitops_secure}"
+OUT="${ROOT}/artifacts/local/fitops-secure"
 mkdir -p "$OUT"
 
 echo "PROJECT=$PROJECT SA=$SA" | tee "$OUT/provision.log"

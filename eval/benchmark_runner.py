@@ -502,10 +502,13 @@ def main() -> int:
     parser.add_argument("--configs", default="A,B,C")
     parser.add_argument("--limit", type=int, default=0, help="optional case limit for smoke")
     args = parser.parse_args()
-    if not args.execute or args.approve_token != "LOOP07-APPROVED":
+    if not args.execute or args.approve_token != "BUDGET_APPROVED":
         print(
             json.dumps(
-                {"execute": False, "message": "Pass --execute --approve-token LOOP07-APPROVED"}
+                {
+                    "execute": False,
+                    "message": "Pass --execute --approve-token BUDGET_APPROVED after explicit budget approval",
+                }
             )
         )
         return 2

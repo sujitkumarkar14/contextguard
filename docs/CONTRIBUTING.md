@@ -22,4 +22,6 @@ Reuse the vendored `gcp-knowledge-grounding` helpers for LookupContext, IAM audi
 
 ## Packaging
 
-Public releases should follow an explicitly reviewed allowlist (source, tests, skill, contracts, synthetic data tooling, sanitized evaluation evidence, public docs, LICENSE/NOTICE). Do not copy private engineering notes, audit ledgers, or agent transcripts into the published tree.
+Public releases should follow an explicitly reviewed allowlist (source, tests, skill, contracts, examples, synthetic data tooling, sanitized evaluation evidence, public docs, LICENSE/NOTICE). Do not copy private engineering notes, audit ledgers, or agent transcripts into the published tree.
+
+Live cloud scripts under `infra/` require explicit acknowledgment environment variables; never bypass them in CI.

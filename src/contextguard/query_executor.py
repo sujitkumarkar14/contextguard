@@ -68,6 +68,8 @@ class QueryExecutor:
             sql,
             job_config=self._job_config(dry_run=False, params=params or {}),
         )
+        # timeout bounds job.result() wait only — not an end-to-end wall-clock deadline
+        # covering client construction, submission queueing, and retries.
         rows = list(job.result(timeout=self.timeout_seconds))
         meta = {
             "dry_run": False,
@@ -75,6 +77,7 @@ class QueryExecutor:
             "total_bytes_processed": job.total_bytes_processed,
             "identity": self.identity,
             "row_count": len(rows),
+            "result_timeout_seconds": self.timeout_seconds,
         }
         if not rows:
             return None, meta

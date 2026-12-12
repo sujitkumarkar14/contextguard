@@ -2,13 +2,20 @@
 
 Recorded 2026-12-11. Upstream clones may live at `../upstream/` relative to a local workspace. Do not modify upstream source unless intentionally vendoring an update.
 
-## Git commit SHAs
+## Git commit SHAs (upstream remotes)
 
 | Repository | Local path | Commit SHA | Tip commit |
 |------------|------------|------------|------------|
 | [project-01-data-science-agent](https://github.com/AbiramiSukumaran/project-01-data-science-agent) | `../upstream/project-01-data-science-agent` | `6bd729a7e64f7354564255a8cd546d906e4eb69c` | Add instructions for claiming Google Cloud credits (2026-12-11) |
 | [project-02-knowledge-catalog-semantics](https://github.com/AbiramiSukumaran/project-02-knowledge-catalog-semantics) | `../upstream/project-02-knowledge-catalog-semantics` | `cb581e3b5650892ef1d831715dec0cd153848f4a` | Include optional Google Cloud credits claim instructions (2026-12-11) |
 | [gcp-agentic-data-skills](https://github.com/AbiramiSukumaran/gcp-agentic-data-skills) | `../upstream/gcp-agentic-data-skills` | `7d157eba5625dc1c51bf7f89fb8f319d1904ca83` | Update validate_skills.py (2026-12-09) |
+
+Install the grounding skill at the pinned commit:
+
+```bash
+npx --yes skills add AbiramiSukumaran/gcp-agentic-data-skills/skills/gcp-knowledge-grounding \
+  --commit 7d157eba5625dc1c51bf7f89fb8f319d1904ca83
+```
 
 Installed skill lock (`skills-lock.json`) matches `gcp-agentic-data-skills` commit `7d157eba5625dc1c51bf7f89fb8f319d1904ca83`.
 
