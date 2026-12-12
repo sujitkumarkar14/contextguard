@@ -1,0 +1,67 @@
+metric_id: studio_activation
+policy_id: fitops-activation-policy
+policy_version: "1"
+effective_start: 2026-01-01
+effective_end: 2026-07-01
+description: >
+  Count production studios whose activation date falls in the reporting window.
+  Activation date is the completion timestamp of the final required onboarding
+  milestone (signup, profile_complete, studio_live). Demo/test accounts excluded.
+  Version 1 does not require a successful first payment.
+source_tables:
+  - tenants
+  - onboarding_events
+allowed_columns:
+  tenants:
+    - tenant_id
+    - account_type
+    - status_cd
+    - enabled_at
+    - access_scope
+    - created_at
+  onboarding_events:
+    - event_id
+    - tenant_id
+    - milestone
+    - event_ts
+    - is_duplicate
+required_conditions:
+  - account_type = 'production'
+  - milestones include signup, profile_complete, studio_live
+  - activation_date = MAX(event_ts) over required milestones after dedupe
+  - 'reporting window: inclusive start, exclusive end on activation_date'
+approved_joins:
+  - left_table: tenants
+    right_table: onboarding_events
+    join_predicate: tenants.tenant_id = onboarding_events.tenant_id
+aggregation:
+  function: count_distinct
+  measure: tenant_id
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: dedupe_by_event_id_keep_earliest
+  notes: Duplicate onboarding_events rows must be removed before milestone completion.
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: activation_date
+access:
+  required_scopes:
+    - analytics.read
+  exclude_account_types:
+    - demo
+    - test
+  tenant_filter_required: true
+policy_selection_mode: event_time
+source_references:
+  - contracts/activation/studio_activation_v1.yaml
+  - knowledge/fitops/bundle/documents/activation_policy_v1.md
+missing_context_behavior: abstain
+conflict_behavior: fail_closed
+activation_milestones:
+  - signup
+  - profile_complete
+  - studio_live
+requires_successful_first_payment: false

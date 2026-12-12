@@ -1,0 +1,40 @@
+# Human-reviewed metric contract template (validate with contextguard validate-contracts)
+metric_id: example_metric
+policy_id: example-policy
+policy_version: "1"
+effective_start: 2026-01-01
+effective_end: null
+description: >
+  Describe the business metric in plain language. Do not invent rules without owners.
+source_tables:
+  - example_table
+allowed_columns:
+  example_table:
+    - id
+    - status
+    - event_ts
+required_conditions:
+  - status = 'active'
+approved_joins: []
+aggregation:
+  function: count_distinct
+  measure: id
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: dedupe_by_event_id_keep_earliest
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: event_ts
+access:
+  required_scopes:
+    - analytics.read
+  exclude_account_types: []
+  tenant_filter_required: true
+policy_selection_mode: event_time
+source_references: []
+missing_context_behavior: abstain
+conflict_behavior: fail_closed
+requires_successful_first_payment: false

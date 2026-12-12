@@ -1,0 +1,18 @@
+{
+  "seed": 20261211,
+  "reference_date": "2026-12-01",
+  "n_tenants_requested": 650,
+  "stats": {
+    "tenants": 650,
+    "onboarding_events": 3202,
+    "transactions": 1611,
+    "app_releases": 337,
+    "support_tickets": 938,
+    "duplicate_events": 11,
+    "enabled_not_activated": 59,
+    "demo_test": 58,
+    "approved_unpublished": 40,
+    "payment_after_cutoff_markers": 62
+  },
+  "total_records": 6738
+}

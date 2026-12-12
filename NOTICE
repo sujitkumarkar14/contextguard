@@ -1,0 +1,26 @@
+ContextGuard
+Copyright 2026 ContextGuard Contributors
+
+This product includes software developed for Code Vipassana Season 17: Skill Ville.
+
+This product uses and attributes the following third-party / upstream works:
+
+---------------------------------------------------------------------------
+Abirami Sukumaran — project-01-data-science-agent
+Copyright 2026 Abirami Sukumaran
+Licensed under the Apache License, Version 2.0
+https://github.com/AbiramiSukumaran/project-01-data-science-agent
+
+Abirami Sukumaran — project-02-knowledge-catalog-semantics
+Copyright 2026 Abirami Sukumaran
+Licensed under the Apache License, Version 2.0
+https://github.com/AbiramiSukumaran/project-02-knowledge-catalog-semantics
+
+Abirami Sukumaran — gcp-agentic-data-skills (including gcp-knowledge-grounding)
+Copyright 2026 Abirami Sukumaran
+Licensed under the Apache License, Version 2.0
+https://github.com/AbiramiSukumaran/gcp-agentic-data-skills
+---------------------------------------------------------------------------
+
+Google Cloud products and SDKs referenced by this project remain the property
+of Google LLC and are used under their respective terms of service.

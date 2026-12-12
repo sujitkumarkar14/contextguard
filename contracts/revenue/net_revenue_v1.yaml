@@ -1,0 +1,59 @@
+metric_id: net_revenue
+policy_id: fitops-revenue-policy
+policy_version: "1"
+effective_start: 2026-01-01
+effective_end: null
+description: >
+  Net revenue for production tenants in the reporting window using exact decimal
+  arithmetic: SUM(succeeded charges) - SUM(succeeded refunds) - SUM(succeeded chargebacks).
+  Pending/failed transactions are excluded. Demo/test accounts excluded.
+source_tables:
+  - tenants
+  - transactions
+allowed_columns:
+  tenants:
+    - tenant_id
+    - account_type
+    - access_scope
+  transactions:
+    - txn_id
+    - tenant_id
+    - txn_type
+    - amount
+    - currency
+    - status
+    - txn_ts
+required_conditions:
+  - account_type = 'production'
+  - status = 'succeeded'
+  - txn_type IN ('charge', 'refund', 'chargeback')
+  - reporting window on txn_ts inclusive start exclusive end
+approved_joins:
+  - left_table: tenants
+    right_table: transactions
+    join_predicate: tenants.tenant_id = transactions.tenant_id
+aggregation:
+  function: sum_signed
+  measure: amount
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: reject_duplicate_txn_id
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: txn_ts
+access:
+  required_scopes:
+    - analytics.read
+    - finance.read
+  exclude_account_types:
+    - demo
+    - test
+  tenant_filter_required: true
+policy_selection_mode: event_time
+source_references:
+  - contracts/revenue/net_revenue_v1.yaml
+missing_context_behavior: abstain
+conflict_behavior: fail_closed

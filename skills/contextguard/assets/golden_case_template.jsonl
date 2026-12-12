@@ -1,0 +1,1 @@
+{"case_id": "example_metric_window", "metric_id": "example_metric", "question": "How many example events occurred in January 2026?", "window_start": "2026-01-01", "window_end": "2026-02-01", "policy_version": "1", "expected": null}

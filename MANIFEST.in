@@ -1,0 +1,7 @@
+recursive-include skills/contextguard *
+recursive-include contracts *.yaml
+recursive-include knowledge *
+include LICENSE NOTICE README.md
+include docs/UPSTREAM.md docs/SECURITY_MODEL.md docs/LIMITATIONS.md docs/ARCHITECTURE.md docs/EVALUATION.md docs/CONTRIBUTING.md docs/SECURITY.md docs/BLOG.md
+exclude skills/contextguard/scripts/__pycache__
+global-exclude *.pyc __pycache__ .DS_Store

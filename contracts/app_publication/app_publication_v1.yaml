@@ -1,0 +1,57 @@
+metric_id: app_publication
+policy_id: fitops-app-publication-policy
+policy_version: "1"
+effective_start: 2026-01-01
+effective_end: null
+description: >
+  Count distinct app releases published in the reporting window for production
+  tenants. Approved-but-unpublished releases do not count. Publication time is
+  published_at, not approved_at.
+source_tables:
+  - tenants
+  - app_releases
+allowed_columns:
+  tenants:
+    - tenant_id
+    - account_type
+    - access_scope
+  app_releases:
+    - release_id
+    - tenant_id
+    - app_name
+    - status
+    - approved_at
+    - published_at
+required_conditions:
+  - account_type = 'production'
+  - status = 'published'
+  - published_at IS NOT NULL
+  - reporting window on published_at inclusive start exclusive end
+approved_joins:
+  - left_table: tenants
+    right_table: app_releases
+    join_predicate: tenants.tenant_id = app_releases.tenant_id
+aggregation:
+  function: count_distinct
+  measure: release_id
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: reject_duplicate_release_id
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: published_at
+access:
+  required_scopes:
+    - analytics.read
+  exclude_account_types:
+    - demo
+    - test
+  tenant_filter_required: true
+policy_selection_mode: event_time
+source_references:
+  - contracts/app_publication/app_publication_v1.yaml
+missing_context_behavior: abstain
+conflict_behavior: fail_closed

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "gcp-knowledge-grounding": {
+      "commit": "7d157eba5625dc1c51bf7f89fb8f319d1904ca83",
+      "computedHash": "ae4e815b55e0d456d8554d8272185a027c9907bd18894115117ce84f8ed9862e",
+      "skillPath": "skills/gcp-knowledge-grounding/SKILL.md",
+      "source": "AbiramiSukumaran/gcp-agentic-data-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

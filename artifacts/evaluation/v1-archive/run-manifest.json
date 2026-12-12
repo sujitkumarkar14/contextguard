@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-12-12T04:37:12.301532+00:00",
+  "git_commit": "d1c7c157ff246b1e843e3929cece7523ef290e87",
+  "label": "development_regression_benchmark",
+  "note": "The 22 golden cases were used during engine development. Treat measured results as regression evaluation, not unseen generalization.",
+  "digests": {
+    "golden_cases": "27fa05fb471b9c0466b7a003ae55cdb3c09e50b20842462107c1d1bdfd9d492f",
+    "adversarial_cases": "7ced002ee2cadc1b69d380de1c190968b0630ac56749f062020d610044e5f7d4",
+    "benchmark_configs": "95dab86f8f1b8f24534976e0ef549366f1b5dfacc74077ff4162d8caa7b7662e",
+    "contracts": "df37077668cb416bde69130324003c2e315baeb8052bb00a94d862731415ecbe",
+    "reference_calculator": "ba8115422c770363b89e9eecde98e2dcc93e329532577a7e197016f6d99101e1",
+    "canonical_sql": "5b916a3cbfe7bffe44271a63239d4022c6d2fa88d4420eac5e76fb4113b4c119",
+    "generated_data_meta": "ce100d3be80c27f1228d8fdd70f738fbf583632623259d638a5161bcfa3d6346"
+  },
+  "dataset": "fitops_secure",
+  "raw_dataset": "fitops",
+  "model": "gemini-3-flash-preview",
+  "location": "global",
+  "budgets": {
+    "max_gemini": 110,
+    "max_bq_jobs": 200,
+    "max_bytes_billed": 100000000
+  },
+  "actual_budget": {
+    "gemini_used": 44,
+    "bq_used": 80,
+    "max_gemini": 110,
+    "max_bq_jobs": 200
+  },
+  "loop07_status": "PASS"
+}

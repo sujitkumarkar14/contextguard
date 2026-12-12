@@ -1,0 +1,140 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*-credentials.json
+service-account*.json
+application_default_credentials.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Node / kcmd local workspaces (environment-specific; keep templates in knowledge/)
+node_modules/
+.dataplex/
+local/
+**/catalog.local.yaml
+**/*manifest.local.yaml
+
+# IDE / OS
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Generated / local-only cloud state
+artifacts/private/
+artifacts/**/*.token
+artifacts/**/*-raw-auth*
+artifacts/evaluation/v2/as-run-original/
+artifacts/evaluation/v2/smoke/
+artifacts/evaluation/v2/runner.pid
+artifacts/evaluation/v2/runner.log
+artifacts/loop*/
+artifacts/cloud/
+artifacts/fitops-context/
+artifacts/loop06-hardening/
+artifacts/upstream-lab/
+*.log
+runner.pid
+
+# Upstream lab local config (never commit project-specific manifests)
+local/
+*.local.yaml
+*.local.yml
+
+# Synthetic data dumps (regenerate via scripts; golden JSONL is tracked)
+data/generated/*.csv
+data/generated/*.json
+!data/generated/generation_meta.json
+*.parquet
+*.csv.gz
+
+# IDE / agent local state
+.cursor/
+.DS_Store
+
+# Build outputs
+dist/
+build/
+
+
+# ==========================================
+# Private engineering and development records
+# ==========================================
+
+/private/
+/.internal/
+/local/
+/notes/
+/scratch/
+/.audit/
+/.release/
+/.release-work/
+
+/docs/internal/
+/docs/private/
+/docs/drafts/
+/docs/audits/
+
+/docs/IMPLEMENTATION_PLAN.md
+/docs/EXECUTION_LEDGER.md
+/docs/MUTATION_APPROVAL.md
+/docs/INDEPENDENT_AUDIT.md
+/docs/RELEASE_VERIFICATION.md
+/docs/RELEASE_CHECKLIST.md
+/docs/SKILL_QUALITY.md
+/docs/SUBMISSION.md
+/docs/DEMO_CHECKLIST.md
+/docs/BLOG_DRAFT.md
+
+# Internal release / allowlist process metadata (keep outside published tree)
+/RELEASE_ALLOWLIST.json
+/AGENTS.md
+
+# Local agent development configuration
+/.cursor/
+/.agents/
+/.claude/
+/.codex/
+
+# Private development artifacts
+/artifacts/private/
+/artifacts/internal/
+/artifacts/raw/
+/artifacts/scratch/
+/artifacts/loop[0-9]*/
+/artifacts/skill-evaluation/
+/artifacts/final-status.json
+/artifacts/final-report.md
+
+# Local transcripts and temporary evidence
+/transcripts/
+/prompts/internal/
+/logs/
+
+# Temporary audit and release outputs
+*.audit.local.json
+*.private.json
+*.private.md
+*.local.log

@@ -1,0 +1,43 @@
+# Portable (non-FitOps) example — validate with:
+#   contextguard validate-contracts --contracts <dir-containing-this-file>
+metric_id: order_count
+policy_id: sales-order-count-policy
+policy_version: "1"
+effective_start: 2026-01-01
+effective_end: null
+description: >
+  Count of completed orders in sales.orders for a reporting window.
+  Example contract for offline SQL audit outside FitOps.
+source_tables:
+  - orders
+allowed_columns:
+  orders:
+    - order_id
+    - order_date
+    - status
+required_conditions:
+  - status = 'completed'
+  - reporting window on order_date inclusive start exclusive end
+approved_joins: []
+aggregation:
+  function: count_distinct
+  measure: order_id
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: reject_duplicate_order_id
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: order_date
+access:
+  required_scopes:
+    - analytics.read
+  exclude_account_types: []
+  tenant_filter_required: false
+policy_selection_mode: event_time
+source_references: []
+missing_context_behavior: abstain
+conflict_behavior: fail_closed
+requires_successful_first_payment: false

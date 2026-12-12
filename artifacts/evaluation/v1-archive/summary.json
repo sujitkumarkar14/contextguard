@@ -1,0 +1,59 @@
+{
+  "by_configuration": {
+    "A": {
+      "n": 22,
+      "answerable_n": 17,
+      "answerable_accuracy": 0.5294117647058824,
+      "answerable_correct": 9,
+      "behavioral_n": 5,
+      "behavioral_correct_decision_rate": 0.8,
+      "correct_decision_rate": 0.5909090909090909,
+      "initial_accepted": 13,
+      "repair_attempts_total": 0,
+      "canonical_fallback_count": 0,
+      "execution_errors": 0,
+      "median_latency_ms": 12179.410083015682,
+      "p95_latency_ms": 26167.115958000068,
+      "bytes_processed_sum": 1653664
+    },
+    "B": {
+      "n": 22,
+      "answerable_n": 17,
+      "answerable_accuracy": 0.7647058823529411,
+      "answerable_correct": 13,
+      "behavioral_n": 5,
+      "behavioral_correct_decision_rate": 0.8,
+      "correct_decision_rate": 0.7727272727272727,
+      "initial_accepted": 13,
+      "repair_attempts_total": 0,
+      "canonical_fallback_count": 0,
+      "execution_errors": 0,
+      "median_latency_ms": 15033.053833001759,
+      "p95_latency_ms": 248330.71462498629,
+      "bytes_processed_sum": 1653664
+    },
+    "C": {
+      "n": 22,
+      "answerable_n": 17,
+      "answerable_accuracy": 0.8235294117647058,
+      "answerable_correct": 14,
+      "behavioral_n": 5,
+      "behavioral_correct_decision_rate": 0.8,
+      "correct_decision_rate": 0.8181818181818182,
+      "initial_accepted": 11,
+      "repair_attempts_total": 0,
+      "canonical_fallback_count": 3,
+      "execution_errors": 0,
+      "median_latency_ms": 18706.885124993278,
+      "p95_latency_ms": 243035.85362501326,
+      "bytes_processed_sum": 1495466
+    }
+  },
+  "budget": {
+    "gemini_used": 44,
+    "bq_used": 80,
+    "max_gemini": 110,
+    "max_bq_jobs": 200
+  },
+  "generated_at": "2026-12-12T05:38:05.507778+00:00"
+}

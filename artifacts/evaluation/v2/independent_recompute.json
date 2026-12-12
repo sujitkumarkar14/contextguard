@@ -1,0 +1,235 @@
+{
+  "v1_checksums": "PASS",
+  "context_digest": "2b1e0a7f4d29fddcd8012648fc23ab90e8ccf6959582c6cbb8f61f836f492859",
+  "B_C_digests": [
+    "2b1e0a7f4d29fddc",
+    "2b1e0a7f4d29fddcd8012648fc23ab90e8ccf6959582c6cbb8f61f836f492859"
+  ],
+  "v1_regression": {
+    "A": {
+      "n": 22,
+      "answerable": "9/17",
+      "answerable_acc": 0.5294117647058824,
+      "behavioral": "4/5",
+      "correct_decisions": "13/22",
+      "initial_accepted": 13,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 4,
+      "infra": 0,
+      "median_ms": 12179.410083015682,
+      "p95_ms": 26167.115958000068
+    },
+    "B": {
+      "n": 22,
+      "answerable": "13/17",
+      "answerable_acc": 0.7647058823529411,
+      "behavioral": "4/5",
+      "correct_decisions": "17/22",
+      "initial_accepted": 13,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 4,
+      "infra": 0,
+      "median_ms": 15033.053833001759,
+      "p95_ms": 248330.71462498629
+    },
+    "C": {
+      "n": 22,
+      "answerable": "14/17",
+      "answerable_acc": 0.8235294117647058,
+      "behavioral": "4/5",
+      "correct_decisions": "18/22",
+      "initial_accepted": 11,
+      "repairs": 0,
+      "canonical_fallback": 3,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 18706.885124993278,
+      "p95_ms": 243035.85362501326
+    }
+  },
+  "v2_regression": {
+    "A": {
+      "n": 22,
+      "answerable": "9/17",
+      "answerable_acc": 0.5294117647058824,
+      "behavioral": "5/5",
+      "correct_decisions": "14/22",
+      "initial_accepted": 14,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 4,
+      "infra": 0,
+      "median_ms": 15365.799749983125,
+      "p95_ms": 248575.12479100842
+    },
+    "B": {
+      "n": 22,
+      "answerable": "15/17",
+      "answerable_acc": 0.8823529411764706,
+      "behavioral": "4/5",
+      "correct_decisions": "19/22",
+      "initial_accepted": 15,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 2,
+      "infra": 0,
+      "median_ms": 17374.310625004,
+      "p95_ms": 258956.0247079935
+    },
+    "C": {
+      "n": 22,
+      "answerable": "17/17",
+      "answerable_acc": 1.0,
+      "behavioral": "5/5",
+      "correct_decisions": "22/22",
+      "initial_accepted": 16,
+      "repairs": 0,
+      "canonical_fallback": 1,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 16206.581291990005,
+      "p95_ms": 263101.1298749945
+    }
+  },
+  "v2_holdout": {
+    "A": {
+      "n": 8,
+      "answerable": "5/6",
+      "answerable_acc": 0.8333333333333334,
+      "behavioral": "1/2",
+      "correct_decisions": "6/8",
+      "initial_accepted": 6,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 16386.862437502714,
+      "p95_ms": 28076.965166983427
+    },
+    "B": {
+      "n": 8,
+      "answerable": "3/6",
+      "answerable_acc": 0.5,
+      "behavioral": "1/2",
+      "correct_decisions": "4/8",
+      "initial_accepted": 3,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 3,
+      "infra": 0,
+      "median_ms": 19243.20462551259,
+      "p95_ms": 242086.36345798732
+    },
+    "C": {
+      "n": 8,
+      "answerable": "6/6",
+      "answerable_acc": 1.0,
+      "behavioral": "2/2",
+      "correct_decisions": "8/8",
+      "initial_accepted": 5,
+      "repairs": 0,
+      "canonical_fallback": 2,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 18765.47254199977,
+      "p95_ms": 50389.385082991794
+    }
+  },
+  "C_improvements": [
+    [
+      "act_boundary_jul_2026_v2_start",
+      "error_or_abstain",
+      "correct_answer",
+      "initial_proposal_accepted"
+    ],
+    [
+      "act_oct_2026_v2",
+      "error_or_abstain",
+      "correct_answer",
+      "initial_proposal_accepted"
+    ],
+    [
+      "app_approved_unpublished_not_counted",
+      "wrong_answer",
+      "answer",
+      "canonical_fallback"
+    ],
+    [
+      "rev_excludes_demo_test",
+      "error_or_abstain",
+      "correct_answer",
+      "initial_proposal_accepted"
+    ]
+  ],
+  "C_regressions": [],
+  "v1_C_misses": [
+    "act_boundary_jul_2026_v2_start",
+    "rev_excludes_demo_test",
+    "act_oct_2026_v2"
+  ],
+  "v2_C_misses": [],
+  "budget_final": {
+    "gemini_used": 74,
+    "bq_used": 126,
+    "max_gemini": 120,
+    "max_bq_jobs": 220
+  },
+  "scoring_correction": {
+    "defect": "policy_version_2 credited contract/intent policy_version on rejected_safety/execution_error with answer=None",
+    "cases_affected": [
+      "holdout_policy_asof_jul"
+    ],
+    "configs_flipped_to_incorrect": [
+      "A",
+      "B"
+    ],
+    "preserved_as_run": "artifacts/evaluation/v2/as-run-original",
+    "note": "Raw execution evidence preserved under as-run-original; published scores recomputed with fixed evaluator"
+  },
+  "v2_holdout_as_run_uncorrected": {
+    "A": {
+      "n": 8,
+      "answerable": "5/6",
+      "answerable_acc": 0.8333333333333334,
+      "behavioral": "2/2",
+      "correct_decisions": "7/8",
+      "initial_accepted": 6,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 16710.520374996122,
+      "p95_ms": 28076.965166983427
+    },
+    "B": {
+      "n": 8,
+      "answerable": "3/6",
+      "answerable_acc": 0.5,
+      "behavioral": "2/2",
+      "correct_decisions": "5/8",
+      "initial_accepted": 3,
+      "repairs": 0,
+      "canonical_fallback": 0,
+      "false_refusals": 3,
+      "infra": 0,
+      "median_ms": 19690.514042013092,
+      "p95_ms": 242086.36345798732
+    },
+    "C": {
+      "n": 8,
+      "answerable": "6/6",
+      "answerable_acc": 1.0,
+      "behavioral": "2/2",
+      "correct_decisions": "8/8",
+      "initial_accepted": 5,
+      "repairs": 0,
+      "canonical_fallback": 2,
+      "false_refusals": 0,
+      "infra": 0,
+      "median_ms": 20638.490416982677,
+      "p95_ms": 50389.385082991794
+    }
+  }
+}

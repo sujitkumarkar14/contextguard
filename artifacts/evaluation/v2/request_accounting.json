@@ -1,0 +1,10 @@
+{
+  "approve_token": "B3-APPROVED",
+  "gemini_used": 74,
+  "bq_used": 126,
+  "max_gemini": 120,
+  "max_bq_jobs": 220,
+  "includes_retries_and_repairs": true,
+  "kc_snapshot_lookups": 1,
+  "note": "Gemini/BQ counters from shared ExecutionBudget across A/B/C"
+}

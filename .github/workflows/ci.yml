@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -U pip
+          .venv/bin/pip install -e ".[dev]"
+          .venv/bin/pip install build
+      - name: Ruff lint
+        run: .venv/bin/ruff check src tests eval
+      - name: Ruff format
+        run: .venv/bin/ruff format --check src tests eval
+      - name: Unit + security tests
+        run: .venv/bin/pytest tests/unit tests/security -q
+      - name: Validate contracts CLI
+        run: |
+          export CONTEXTGUARD_CONTEXT_MODE=fixture
+          export GOOGLE_CLOUD_PROJECT=example-project
+          .venv/bin/contextguard validate-contracts
+      - name: Agent Skill validate
+        run: |
+          npx --yes skills-ref validate ./skills/contextguard
+      - name: Offline non-FitOps audit smoke
+        run: |
+          export CONTEXTGUARD_CONTEXT_MODE=fixture
+          mkdir -p /tmp/cg-ci-contracts
+          cp skills/contextguard/assets/nonfitops_contract.example.yaml /tmp/cg-ci-contracts/
+          printf 'SELECT COUNT(DISTINCT order_id) AS c FROM sales.orders WHERE status = '\''completed'\'' AND order_date >= @start_date AND order_date < @end_date\n' > /tmp/cg-ci-good.sql
+          .venv/bin/contextguard audit-sql --file /tmp/cg-ci-good.sql --metric order_count --contracts /tmp/cg-ci-contracts --dataset sales
+      - name: Package build
+        run: .venv/bin/python -m build
+      - name: Secrets scan (tracked files)
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|credentials\.json|application_default_credentials\.json'; then
+            echo "Secret-like tracked files found" >&2
+            exit 1
+          fi
+          if git grep -iE 'BEGIN (RSA |OPENSSH )?PRIVATE KEY|xox[baprs]-|ghp_[A-Za-z0-9]{20,}' -- . ':!.git' >/dev/null 2>&1; then
+            echo "Credential-like patterns found in tracked content" >&2
+            exit 1
+          fi

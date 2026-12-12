@@ -1,0 +1,25 @@
+{
+  "digest": "2b1e0a7f4d29fddcd8012648fc23ab90e8ccf6959582c6cbb8f61f836f492859",
+  "chars": 5450,
+  "provenance": [
+    "mode=live",
+    "identity=YOUR_RUNTIME_SERVICE_ACCOUNT",
+    "resources=['projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/policies/activation_policy_v2', 'projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/policies/activation_policy_v1', 'projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/concepts/net_revenue', 'projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/concepts/app_publication', 'projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/agents']",
+    "retrieved_via=LookupContext",
+    "cache=miss",
+    "digest=2b1e0a7f4d29fddc",
+    "chars=5450",
+    "digest=2b1e0a7f4d29fddcd8012648fc23ab90e8ccf6959582c6cbb8f61f836f492859",
+    "fairness=shared_B_C_snapshot"
+  ],
+  "resources": [
+    "projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/policies/activation_policy_v2",
+    "projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/policies/activation_policy_v1",
+    "projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/concepts/net_revenue",
+    "projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/concepts/app_publication",
+    "projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/agents"
+  ],
+  "retrieved_at": "2026-12-12T06:16:12.586279+00:00",
+  "text_sha256": "2b1e0a7f4d29fddcd8012648fc23ab90e8ccf6959582c6cbb8f61f836f492859",
+  "text_preview": "resources:\n -\n  catalogEntry: projects/YOUR_GCP_PROJECT_ID/locations/us/entryGroups/fitops-business-context/entries/documents/policies/activation_policy_v2\n  type: Document\n  description: Versioned FitOps studio activation business policy.\n  overview: |2\n\n    # FitOps Studio Activation Policy v2\n\n    - **Policy ID:** `fitops-activation-policy`\n    - **Version:** `2`\n    - **Effective:** 2026-07-01 (inclusive), open-ended\n\n    ## Definition\n\n    A production studio is **activated** when it has compl"
+}

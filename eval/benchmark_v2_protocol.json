@@ -1,0 +1,30 @@
+{
+  "benchmark_version": "v2",
+  "status": "b3_approved_ready_to_execute",
+  "label": "controlled_regression_plus_holdout",
+  "notes": [
+    "Does not overwrite Benchmark v1 artifacts under artifacts/evaluation/v1-archive/.",
+    "B and C must share one frozen KC context snapshot per run (identical bytes/digest).",
+    "A receives schema only; no business policy grounding text.",
+    "Infrastructure failures (e.g. KC 429 after retries) classified separately from abstentions.",
+    "Stage latency recorded: intent, context_retrieval, model_inference, sql_validation, dry_run, query_execution, repair, canonical_fallback."
+  ],
+  "shared": {
+    "model": "gemini-3-flash-preview",
+    "location": "global",
+    "dataset": "fitops_secure",
+    "maximum_bytes_billed": 100000000,
+    "query_timeout_seconds": 60,
+    "max_repair": 1
+  },
+  "cases": {
+    "regression_goldens": "eval/golden_cases.jsonl",
+    "holdout": "eval/holdout_cases.jsonl"
+  },
+  "output_dir": "artifacts/evaluation/v2",
+  "proposed_budget": {
+    "max_gemini": 120,
+    "max_bq_jobs": 220,
+    "rationale": "22 regression × 3 configs + 8 holdout × 3 configs + bounded repairs/retries + KC probes"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "benchmark_version": "v1",
+  "immutable": true,
+  "archived_at": "2026-12-12T05:44:31.887122+00:00",
+  "source_commit_reported": "f418ab0",
+  "freeze_commit_at_run_start": "d1c7c15",
+  "reproducibility_note": "All 66 records were produced by a single restarted run using shared Gemini/BQ clients (optimized after an aborted slow first attempt). Runner source evolved between d1c7c15 freeze and f418ab0; measured cases correspond to the shared-client runner, not the per-case client version.",
+  "gemini_accounting": {
+    "reported": 44,
+    "explained": "66 config-case rows minus 22 early intent/forced-abstain paths that never called Gemini; one propose_sql per remaining row; zero recorded repairs."
+  },
+  "recomputed": {
+    "A": {
+      "answerable": "9/17",
+      "correct_decisions": "13/22"
+    },
+    "B": {
+      "answerable": "13/17",
+      "correct_decisions": "17/22"
+    },
+    "C": {
+      "answerable": "14/17",
+      "correct_decisions": "18/22",
+      "canonical_fallbacks": 3,
+      "infra_429_answerable": [
+        "act_oct_2026_v2"
+      ]
+    }
+  },
+  "c_answerable_misses_classified": {
+    "act_boundary_jul_2026_v2_start": "false_refusal_intent_date_parse",
+    "rev_excludes_demo_test": "false_refusal_or_ambiguous_month_without_year",
+    "act_oct_2026_v2": "infrastructure_failure_kc_429_not_semantic_abstain"
+  },
+  "doc_correction": "Prior narrative of three shared answerable false refusals was inaccurate. Shared answerable intent misses across A/B/C are two cases (act_boundary, rev_excludes). app_approved_unpublished is behavioral. C's third answerable miss is KC 429 infrastructure.",
+  "file_sha256": {
+    "adversarial-results.json": "06a2a494ccf948f5298dbdb7dec0df2cc4aa767b8d1e6190ac646b91c350eadc",
+    "results.csv": "24fcf7dfe4ea5219e3ce8bb27392cf1b50ea5e606ae4e6e39be4a2254d1dd386",
+    "results.json": "65a751f5afabca824d881db950368a14c220ea583197e4ca4fb8064b2da9adbf",
+    "results.jsonl": "6e0a8222a285dfc8e4ca98ce99a123966d0539e569dbec6d1ce3bf168dcd8f3d",
+    "run-manifest.json": "da27e5818c857135ee0c189199c0ae0678a698d469fab12068a6a437c609a8e9",
+    "summary.json": "4f5c448c2c718f8c5d38310d7b1476253cc5bf7302037336419018a954e9daf9"
+  },
+  "sanitized_public_copy": true,
+  "original_checksums_differ": true,
+  "sanitization_note": "Live GCP project identifiers and service accounts were redacted for public release. Private as-run originals retain original checksums."
+}

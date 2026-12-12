@@ -1,0 +1,27 @@
+{
+  "benchmark_version": "v2",
+  "frozen_at": "2026-12-12T06:16:09.729601+00:00",
+  "git_commit": "056fb21cbe3781077f04179cdd2ee98311249b39",
+  "approve_token": "B3-APPROVED",
+  "label": "controlled_regression_plus_holdout",
+  "note": "Regression goldens are development/regression cases. Holdout cases are frozen separately and must not be used for tuning.",
+  "digests": {
+    "golden_cases": "4e437d0424234d39dc9a6556943713574afc5d850d6727d7767b4f694443f1fc",
+    "holdout_cases": "2d6056fd07b7a071e1dd889b1488648c919482790d4915885500dfe0d0cb0c5d",
+    "adversarial_cases": "7ced002ee2cadc1b69d380de1c190968b0630ac56749f062020d610044e5f7d4",
+    "benchmark_v2_protocol": "6fcd06e4155a18a21a6f44bb48ed295d643a2041042b8eb9975d7e9f6b036cab",
+    "benchmark_runner": "0e2c92d47b559c3289f459f7b2599709cfa58c9191fec533b8a9b2765e3842bc",
+    "benchmark_v2_runner": "4df9a23f4c5fac63f1cbd675e134bb5f823a1a8037618bf999545acdb3c44a51"
+  },
+  "budgets": {
+    "max_gemini": 120,
+    "max_bq_jobs": 220,
+    "max_bytes_billed": 100000000
+  },
+  "shared": {
+    "model": "gemini-3-flash-preview",
+    "location": "global",
+    "dataset": "fitops_secure"
+  },
+  "v1_archive_immutable": true
+}

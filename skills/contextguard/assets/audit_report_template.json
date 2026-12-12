@@ -1,0 +1,21 @@
+{
+  "task_mode": "sql_audit|guarded_ask|contract_validate|evaluation",
+  "execution_mode": "fixture|live|offline",
+  "execution_status": "ok|abstained|denied|audit_only|clarification_required|error",
+  "route": "initial_proposal_accepted|repaired_proposal_accepted|canonical_fallback|rejected|abstained|execution_error",
+  "metric_id": null,
+  "policy_version": null,
+  "context_provenance": [],
+  "authorized_scope": {},
+  "original_sql_proposal": null,
+  "validation_checks": [],
+  "repair_attempts": 0,
+  "sql_executed": null,
+  "answer": null,
+  "execution_identity": null,
+  "stage_latency_ms": {},
+  "error_category": null,
+  "failure_reasons": [],
+  "limitations": [],
+  "recommended_next_action": null
+}

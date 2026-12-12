@@ -1,0 +1,80 @@
+metric_id: studio_activation
+policy_id: fitops-activation-policy
+policy_version: "2"
+effective_start: 2026-07-01
+effective_end: null
+description: >
+  Count production studios activated in the reporting window under policy v2.
+  Requires v1 milestones plus a successful first payment. Activation date is the
+  timestamp of the final required condition (last milestone or first successful
+  payment, whichever is later).
+source_tables:
+  - tenants
+  - onboarding_events
+  - transactions
+allowed_columns:
+  tenants:
+    - tenant_id
+    - account_type
+    - status_cd
+    - enabled_at
+    - access_scope
+    - created_at
+  onboarding_events:
+    - event_id
+    - tenant_id
+    - milestone
+    - event_ts
+    - is_duplicate
+  transactions:
+    - txn_id
+    - tenant_id
+    - txn_type
+    - amount
+    - currency
+    - status
+    - txn_ts
+required_conditions:
+  - account_type = 'production'
+  - milestones include signup, profile_complete, studio_live
+  - exists successful charge (txn_type=charge AND status=succeeded)
+  - activation_date = MAX(required milestone times, first_successful_payment_ts)
+  - 'reporting window: inclusive start, exclusive end on activation_date'
+approved_joins:
+  - left_table: tenants
+    right_table: onboarding_events
+    join_predicate: tenants.tenant_id = onboarding_events.tenant_id
+  - left_table: tenants
+    right_table: transactions
+    join_predicate: tenants.tenant_id = transactions.tenant_id
+aggregation:
+  function: count_distinct
+  measure: tenant_id
+  group_by: []
+null_duplicate_handling:
+  null_measure: exclude
+  duplicate_events: dedupe_by_event_id_keep_earliest
+  notes: Duplicate events ignored; failed/pending payments do not satisfy v2.
+reporting_window:
+  start_boundary: inclusive
+  end_boundary: exclusive
+  timezone: UTC
+  field: activation_date
+access:
+  required_scopes:
+    - analytics.read
+  exclude_account_types:
+    - demo
+    - test
+  tenant_filter_required: true
+policy_selection_mode: event_time
+source_references:
+  - contracts/activation/studio_activation_v2.yaml
+  - knowledge/fitops/bundle/documents/activation_policy_v2.md
+missing_context_behavior: abstain
+conflict_behavior: fail_closed
+activation_milestones:
+  - signup
+  - profile_complete
+  - studio_live
+requires_successful_first_payment: true

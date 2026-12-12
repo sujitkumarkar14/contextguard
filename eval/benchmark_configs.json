@@ -1,0 +1,48 @@
+{
+  "status": "prepared_not_run",
+  "note": "Full comparative benchmark reserved for an explicitly approved live budget.",
+  "model": "gemini-3-flash-preview",
+  "location": "global",
+  "shared_controls": {
+    "runtime_identity": "CONTEXTGUARD_RUNTIME_SA impersonation",
+    "maximum_bytes_billed": 100000000,
+    "query_timeout_seconds": 60,
+    "select_only": true,
+    "dry_run_before_execute": true,
+    "schema_text_provided": true
+  },
+  "configurations": [
+    {
+      "id": "A",
+      "name": "schema_only_gemini",
+      "knowledge_catalog": false,
+      "contextguard_validation": false,
+      "repair": false,
+      "canonical_fallback": false,
+      "notes": "Baseline retains read-only execution safety (SELECT-only, budget, dry-run). No business-policy AST validation."
+    },
+    {
+      "id": "B",
+      "name": "kc_grounded_gemini",
+      "knowledge_catalog": true,
+      "contextguard_validation": false,
+      "repair": false,
+      "canonical_fallback": false,
+      "notes": "LookupContext grounding only; no ContextGuard semantic validator."
+    },
+    {
+      "id": "C",
+      "name": "kc_plus_contextguard",
+      "knowledge_catalog": true,
+      "contextguard_validation": true,
+      "repair": true,
+      "canonical_fallback": true,
+      "notes": "Full ContextGuard path: policy consistency, AST validation, one repair, canonical fallback when unambiguous."
+    }
+  ],
+  "proposed_budget": {
+    "max_gemini_attempts": 80,
+    "max_bq_jobs": 120,
+    "rationale": "20 golden cases × 3 configs, plus bounded retries/repairs; dry-run counted as BQ jobs."
+  }
+}
