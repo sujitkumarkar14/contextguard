@@ -52,7 +52,7 @@ Env (verified): `CONTEXTGUARD_CONTEXT_MODE=fixture|live`, `GOOGLE_CLOUD_PROJECT`
 7. **Mandatory validator:** before declaring SQL contract-compliant, run `audit-sql` / `validate_sql`. If the package/validator cannot run → status **BLOCKED** or **NOT_RUN**—do not substitute manual LLM review.
 8. Never weaken a contract to make a query pass.
 9. Never label fixture as live; never claim universal SQL equivalence or unverified tenant DB isolation.
-10. Successful **offline** audit ⇒ report **contract compliance**, not verified cloud execution.
+10. Successful **offline** audit ⇒ report **bounded** contract compliance (see [`sql-validation.md`](./references/sql-validation.md)), not verified cloud execution and not enforcement of every YAML prose field.
 
 ## Task routing
 

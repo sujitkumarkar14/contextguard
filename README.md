@@ -120,15 +120,17 @@ Comparative configs: **A** schema-only, **B** KC-grounded, **C** KC + ContextGua
 
 These scores are **not** a fresh live certification of every later engine or validator patch (including v0.1.1 strengthening). See [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
-## Validation limitations (prominent)
+## Validation grammar (v0.1.1)
 
-- Bounded SQL grammar — unsupported shapes are **rejected**, not “understood”.
-- Not universal SQL semantic equivalence.
-- Machine-checkable `required_conditions` are simple `column = 'literal'` predicates; prose conditions rely on specialized gates (e.g. payment).
-- No database-enforced tenant row isolation; tenant-restricted caller scopes **fail closed**.
-- Canonical fallback is deterministic recovery, not improved LLM reasoning.
-- Gemini / BigQuery timeouts bound HTTP or `job.result()` waits — not a single end-to-end wall clock.
-- Independent Agent Skill discovery across coding agents was not fully evaluated for 0.1.0; offline skill helper invocation is demonstrated for portable examples.
+| Category | What it means |
+|----------|----------------|
+| **Enforced (AST)** | Single SELECT/WITH; table/dataset/project allowlists; approved joins; simple `column = 'literal'` required predicates in effective WHERE; `COUNT(DISTINCT …)` / signed `SUM`; reporting-field window bounds; payment/production gates; reject set-ops/DML/DDL |
+| **Unenforced prose** | Narrative YAML conditions (milestones, derived activation formulas, free-text notes) are not fully AST-checked |
+| **Unsupported SQL** | Rejected (not silently accepted) |
+| **Historical live eval** | Archived Benchmark v2 / corrected holdout — not a live re-cert of every later patch |
+| **Offline v0.1.1 verify** | Unit/security tests + `examples/` audits exercise the strengthened validator without cloud |
+
+Also: no DB tenant row isolation (tenant-restricted scopes **fail closed**); canonical fallback is deterministic recovery; timeouts bound HTTP / `job.result()` only. Details: [`skills/contextguard/references/sql-validation.md`](skills/contextguard/references/sql-validation.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 
 ## Documentation
 

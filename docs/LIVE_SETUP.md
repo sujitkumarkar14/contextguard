@@ -7,16 +7,66 @@ Offline `audit-sql` and contract validation need **no** GCP credentials. This gu
 ## Prerequisites
 
 - Python 3.12+, `gcloud`, `bq`, Node 22.12+ (only if publishing OKF Context Sets with `kcmd`)
-- APIs (enable in the test project as needed): BigQuery, Dataplex / Knowledge Catalog, Vertex AI (Gemini)
-- Separate setup identity (admin) vs runtime service account (no Owner/Editor on runtime)
-- Ability to impersonate the runtime SA from your user ADC (`roles/iam.serviceAccountTokenCreator`)
+- Separate **setup** identity (admin) vs **runtime** service account (no Owner/Editor on runtime)
+- User ADC able to impersonate the runtime SA
+
+### Required APIs (test project)
+
+Enable at least:
+
+| API | Why |
+|-----|-----|
+| BigQuery API | Jobs, datasets, authorized views |
+| Dataplex API / Knowledge Catalog | LookupContext on Context Set entries |
+| Vertex AI API | Gemini SQL proposals |
+| IAM Service Account Credentials API | Token minting for impersonation |
+
+### Least-privilege IAM
+
+**Caller / setup user (ADC):**
+
+| Permission / role | Purpose |
+|-------------------|---------|
+| `roles/iam.serviceAccountTokenCreator` on the runtime SA | Impersonate runtime identity |
+| Admin-equivalent only while provisioning | Create datasets/views/Context Sets (narrow afterward) |
+
+**Runtime SA (`CONTEXTGUARD_RUNTIME_SA`) — least privilege:**
+
+| Permission | Scope | Purpose |
+|------------|-------|---------|
+| `roles/bigquery.jobUser` | Project | Run query jobs |
+| Dataset **READER** (or equivalent table read) | **`fitops_secure` only** | Read authorized views |
+| Vertex AI user / prediction access for Gemini | Project (as used by Vertex) | Model inference under impersonation |
+| Knowledge Catalog / Dataplex read for LookupContext | Context Set entries in `us` | Retrieve grounding text |
+
+**Do not** grant the runtime SA:
+
+- Project-wide `roles/bigquery.dataViewer`
+- Reader on raw **`fitops`** (or `FITOPS_RAW_DATASET`)
+- Owner / Editor
+
+Impersonation flow: user ADC → mint runtime credentials → BigQuery / Vertex / LookupContext as the runtime SA. ContextGuard does **not** fall back to admin ADC for runtime queries.
+
+### Expected Context Set (implementation)
+
+The live pipeline looks up entries under:
+
+- **Location:** `us` (`KC_LOCATION`, default)
+- **Entry group / Context Set id:** `fitops-business-context` (`FITOPS_CONTEXT_SET`)
+- **Entry paths used by code** (see `POLICY_ENTRY_PATHS` in `src/contextguard/pipeline.py`):
+  - `…/entries/documents/policies/activation_policy_v{1,2}`
+  - `…/entries/documents/concepts/net_revenue`
+  - `…/entries/documents/concepts/app_publication`
+  - `…/entries/agents`
+
+Publish the FitOps OKF bundle (`knowledge/fitops/bundle/`) so those entry paths exist.
 
 ## Runtime SA and impersonation
 
 1. Create `CONTEXTGUARD_RUNTIME_SA` in the test project.
-2. Grant the SA BigQuery job user at project scope and **READER** on `fitops_secure` only (after views exist).
-3. Do **not** grant runtime access to raw `fitops` tables.
-4. Configure user ADC so it can impersonate the runtime SA. ContextGuard does **not** fall back to admin ADC for runtime queries.
+2. Grant the roles in the table above (job user + `fitops_secure` reader + Vertex/KC as required).
+3. Grant your user `serviceAccountTokenCreator` on that SA.
+4. Confirm raw `fitops` reads as the runtime SA fail (expected 403 after hardening).
 
 ## Synthetic data
 
@@ -53,11 +103,11 @@ This creates `fitops_secure` views over raw `fitops` tables and hardens ACLs so 
 Install the upstream grounding skill (pinned in `skills-lock.json` / `docs/UPSTREAM.md`):
 
 ```bash
-npx --yes skills add AbiramiSukumaran/gcp-agentic-data-skills/skills/gcp-knowledge-grounding \
-  --commit 7d157eba5625dc1c51bf7f89fb8f319d1904ca83
+npx --yes skills add AbiramiSukumaran/gcp-agentic-data-skills@7d157eba5625dc1c51bf7f89fb8f319d1904ca83 \
+  --skill gcp-knowledge-grounding
 ```
 
-Then follow that skill’s OKF / `kcmd` publication flow for the FitOps bundle under `knowledge/fitops/bundle/`. ContextGuard does not reimplement Context Set publishing.
+Then follow that skill’s OKF / `kcmd` publication flow for the FitOps bundle under `knowledge/fitops/bundle/`, targeting Context Set / entry group **`fitops-business-context`** in location **`us`**. ContextGuard does not reimplement Context Set publishing.
 
 ## Environment
 
@@ -66,6 +116,8 @@ cp .env.example .env
 # Set GOOGLE_CLOUD_PROJECT, CONTEXTGUARD_RUNTIME_SA
 # FITOPS_DATASET=fitops_secure
 # FITOPS_RAW_DATASET=fitops
+# FITOPS_CONTEXT_SET=fitops-business-context
+# KC_LOCATION=us
 export CONTEXTGUARD_CONTEXT_MODE=live
 ```
 

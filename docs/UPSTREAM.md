@@ -13,8 +13,8 @@ Recorded 2026-12-11. Upstream clones may live at `../upstream/` relative to a lo
 Install the grounding skill at the pinned commit:
 
 ```bash
-npx --yes skills add AbiramiSukumaran/gcp-agentic-data-skills/skills/gcp-knowledge-grounding \
-  --commit 7d157eba5625dc1c51bf7f89fb8f319d1904ca83
+npx --yes skills add AbiramiSukumaran/gcp-agentic-data-skills@7d157eba5625dc1c51bf7f89fb8f319d1904ca83 \
+  --skill gcp-knowledge-grounding
 ```
 
 Installed skill lock (`skills-lock.json`) matches `gcp-agentic-data-skills` commit `7d157eba5625dc1c51bf7f89fb8f319d1904ca83`.
